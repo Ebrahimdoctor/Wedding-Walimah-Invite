@@ -459,82 +459,7 @@ footer{padding:3.6rem 0 4.6rem;text-align:center}
     </div>
   </section>
 
-  <!-- RSVP -->
-  <section id="rsvp" aria-labelledby="rsvpTitle">
-    <div class="wrap">
-      <div class="tezhip" aria-hidden="true"><img src="assets/dividers/tezhip-rumi.png" alt="" loading="lazy" /></div>
-      <div class="reveal">
-        <p class="eyebrow">Kindly respond</p>
-        <h2 id="rsvpTitle">RSVP</h2>
-        <p class="section-sub">Please let us know you're coming. Your response opens in WhatsApp, ready to send to the family.</p>
-      </div>
-      <div class="card rsvp-card reveal" style="--d:.1s">
-        <form id="rsvpForm" data-testid="rsvp-form" novalidate>
-          <div class="field">
-            <label for="rsvpName">Your name</label>
-            <input type="text" id="rsvpName" name="name" autocomplete="name" placeholder="e.g. Yusuf Bhai" required data-testid="rsvp-name" />
-          </div>
-          <p class="error-msg" id="rsvpError" data-testid="rsvp-error">Please share your name and whether you can attend.</p>
-          <div class="field">
-            <label>Will you attend?</label>
-            <div class="pill-row" role="radiogroup" aria-label="Will you attend">
-              <input type="radio" name="attending" id="attYes" value="Yes" />
-              <label class="pill" for="attYes" data-testid="rsvp-attending-yes">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                Yes, In Sha Allah
-              </label>
-              <input type="radio" name="attending" id="attNo" value="No" />
-              <label class="pill" for="attNo" data-testid="rsvp-attending-no">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-                Sorry, can't
-              </label>
-            </div>
-          </div>
-          <div class="field">
-            <label for="rsvpGuests">Number of guests</label>
-            <input type="number" id="rsvpGuests" name="guests" min="1" max="20" value="2" inputmode="numeric" data-testid="rsvp-guests" />
-          </div>
-          <div class="field">
-            <label for="rsvpMsg">Message for the couple <span style="opacity:.6;text-transform:none;letter-spacing:0">(optional)</span></label>
-            <textarea id="rsvpMsg" name="message" placeholder="Dua, love and a little something for the newlyweds&hellip;" data-testid="rsvp-message"></textarea>
-          </div>
-<div class="field">
-       <label>Send RSVP to</label>
-       <div class="pill-row" role="radiogroup" aria-label="Send RSVP to">
-         <input type="radio" name="family" id="famGroom" value="918160176722" />
-         <label class="pill" for="famGroom">
-           Groom's Family
-         </label>
-         <input type="radio" name="family" id="famBride" value="919327339209" />
-         <label class="pill" for="famBride">
-           Bride's Family
-         </label>
-       </div>
-     </div>
-          <button type="submit" class="btn rsvp-submit" data-testid="rsvp-submit">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
-            Send RSVP on WhatsApp
-          </button>
-          <p class="rsvp-note">Your details open as a pre-filled WhatsApp message &mdash; nothing is sent until you press send there.</p>
-          <div class="rsvp-contacts" data-testid="rsvp-contacts">
-            <span class="rsvp-contacts-title">Questions? Call us</span>
-            <div class="contact-chips" id="rsvpChips"></div>
-          </div>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- THANK YOU OVERLAY -->
-  <div class="thanks" id="thanksOverlay" role="alertdialog" aria-label="Thank you" data-testid="rsvp-thanks">
-    <div class="thanks-card">
-      <h3 lang="ar" dir="rtl">جَزَاكَ اللهُ خَيْرًا</h3>
-      <p id="thanksMsg">JazakAllah Khair! Your response is ready in WhatsApp &mdash; just press send. Your duas mean the world to us.</p>
-      <button class="btn btn-sm" id="thanksClose" data-testid="rsvp-thanks-close">Close</button>
-    </div>
-  </div>
-
-  <!-- FOOTER -->
+ 
   <footer id="contact">
     <div class="wrap">
       <div class="reveal">
@@ -727,48 +652,8 @@ const CONFIG = {
   const phoneSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>';
   const chipsHtml = CONFIG.rsvpContacts.map(c =>
     `<a class="chip" href="tel:+91${c.phone}" data-testid="contact-chip-${c.label.toLowerCase()}">${phoneSvg}<span><b>${c.label}:</b> ${c.phone}</span></a>`).join("");
-  $("#rsvpChips").innerHTML = chipsHtml;
+  
   $("#contactChips").innerHTML = chipsHtml;
-
-  /* ---------- RSVP ---------- */
-  const rsvpForm = $("#rsvpForm");
-  rsvpForm.addEventListener("submit", ev => {
-    ev.preventDefault();
-    const name = $("#rsvpName").value.trim();
-const att = rsvpForm.querySelector("input[name=attending]:checked");
-  const fam = rsvpForm.querySelector("input[name=family]:checked");
-  const err = $("#rsvpError");
-  if(!name || !att || !fam){
-    err.textContent = !fam && name && att
-      ? "Please select Groom's Family or Bride's Family."
-      : "Please share your name, attendance, and which family to RSVP to.";
-    err.classList.add("show");
-    err.scrollIntoView({ behavior: "smooth", block: "center" });
-    return;
-  }
-  err.classList.remove("show");
-  const guests = Math.min(20, Math.max(1, parseInt($("#rsvpGuests").value,10) || 1));
-  const msg = $("#rsvpMsg").value.trim();
-  const lines = [
-    `Assalamu Alaikum! RSVP for the Walimah of ${CONFIG.groom} & ${CONFIG.bride}.`,
-    `Name: ${name}`,
-    `Attending: ${att.value}`,
-    att.value === "Yes" ? `Guests: ${guests}` : null,
-    msg ? `Message: ${msg}` : null
-  ].filter(Boolean);
-  const waNum = fam.value.startsWith("91") ? fam.value : "91" + fam.value;
-  window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
-    try {
-      const all = JSON.parse(localStorage.getItem("el_rsvps") || "[]");
-      all.push({name, attending: att.value, guests, msg, at: new Date().toISOString()});
-      localStorage.setItem("el_rsvps", JSON.stringify(all));
-    } catch(_){}
-    $("#thanksOverlay").classList.add("show");
-    rsvpForm.reset();
-    $("#rsvpGuests").value = 2;
-  });
-  $("#thanksClose").addEventListener("click", () => $("#thanksOverlay").classList.remove("show"));
-  $("#thanksOverlay").addEventListener("click", ev => { if(ev.target.id === "thanksOverlay") $("#thanksOverlay").classList.remove("show"); });
 
   /* ---------- gate ---------- */
   const gate = $("#gate");
